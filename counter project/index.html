@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(30, 30, 74);
+        }
+        .container{
+            width: 50%;
+            height: 40%;
+            margin: 0px auto;
+            background-color: rgba(21, 4, 36, 0.591);
+            border-radius: 10px;
+        }
+        .container h1{
+            text-align: center;
+            color: white;
+        }
+        .count-btn1{
+        background-color: rgb(18, 18, 142);
+        color: white;
+        padding: 10px 15px;
+        margin-left: 70px;
+        border-radius: 10px;
+        font-size: 20px;
+
+        }
+         .count-btn2{
+        background-color: rgb(1, 31, 34);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-size: 20px;
+        
+
+        }
+        .count-btn3{
+        background-color: rgba(1, 31, 34, 0.658);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 20px;
+        
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>Counter</h1>
+    <p id="count" style="font-size: 20px; color: rgb(206, 206, 235); margin-left: 20px;">0</p>
+    <button onclick="increaseCount()" class="count-btn1">+</button>
+    <button onclick="decreaseCount()" class="count-btn2">-</button>
+    <button onclick="resetCount()" class="count-btn3">Reset</button>
+    <button onclick="saveCount()" class="count-btn3">Save</button>
+    </div>
+    <script src="counter.js"></script>
+</body>
+</html>

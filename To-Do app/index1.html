@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Advanced To-Do App</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+      background-color: #222;
+      color: white;
+    }
+
+    .container {
+      width: 420px;
+      background-color: #2f2f2f;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 65%;
+      padding: 8px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      margin-left: 5px;
+    }
+
+    .addBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .clearBtn {
+      background-color: crimson;
+      color: white;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    li {
+      padding: 8px;
+      margin-top: 8px;
+      background: #444;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    li:hover {
+      background-color: #555;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .actions button {
+      margin-left: 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .editBtn {
+      background-color: orange;
+      color: white;
+    }
+
+    .deleteBtn {
+      background-color: red;
+      color: white;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 14px;
+      text-align: right;
+      color: lightgray;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>To-Do List</h2>
+
+  <input type="text" id="taskInput" placeholder="Add a task">
+  <button class="addBtn" onclick="addTask()">Add</button>
+
+  <ul id="taskList"></ul>
+
+  <div class="counter" id="counter"></div>
+
+  <button class="clearBtn" onclick="clearAll()">Clear All</button>
+</div>
+
+<script>
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  const taskList = document.getElementById("taskList");
+  const counter = document.getElementById("counter");
+
+  function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }
+
+  function renderTasks() {
+    taskList.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.textContent = task.text;
+      if (task.completed) span.classList.add("completed");
+
+      span.onclick = () => toggleTask(index);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+      editBtn.className = "editBtn";
+      editBtn.onclick = () => editTask(index);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "X";
+      deleteBtn.className = "deleteBtn";
+      deleteBtn.onclick = () => deleteTask(index);
+
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+
+      li.appendChild(span);
+      li.appendChild(actions);
+
+      taskList.appendChild(li);
+    });
+
+    updateCounter();
+  }
+
+  function addTask() {
+    const input = document.getElementById("taskInput");
+    if (input.value.trim() === "") return;
+
+    tasks.push({
+      text: input.value,
+      completed: false
+    });
+
+    input.value = "";
+    saveTasks();
+    renderTasks();
+  }
+
+  function toggleTask(index) {
+    tasks[index].completed = !tasks[index].completed;
+    saveTasks();
+    renderTasks();
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    saveTasks();
+    renderTasks();
+  }
+
+  function editTask(index) {
+    const newText = prompt("Edit your task:", tasks[index].text);
+    if (newText !== null && newText.trim() !== "") {
+      tasks[index].text = newText;
+      saveTasks();
+      renderTasks();
+    }
+  }
+
+  function clearAll() {
+    if (confirm("Are you sure you want to delete all tasks?")) {
+      tasks = [];
+      saveTasks();
+      renderTasks();
+    }
+  }
+
+  function updateCounter() {
+    const completed = tasks.filter(t => t.completed).length;
+    counter.textContent = `${completed} of ${tasks.length} tasks completed`;
+  }
+
+  document.getElementById("taskInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") addTask();
+  });
+
+  renderTasks();
+</script>
+
+</body>
+</html>

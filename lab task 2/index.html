@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- Image (Initially Hidden) -->
+    <img id="myImage"
+        src="https://images.unsplash.com/photo-1772339164321-e42724eb53bb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyM3x8fGVufDB8fHx8fA%3D%3D"
+        style="display:none; width: 300px;border-radius: 20px;
+        height: 300px;" alt="Sample Image">
+
+    <!-- Show Button (Visible Initially) -->
+    <button id="showBtn" style="background-color: crimson;">Show Image</button>
+
+    <!-- Hide Button (Hidden Initially) -->
+    <button id="hideBtn" style="display:none;">Hide Image</button>
+
+    <script>
+        // Get elements
+        const image = document.getElementById("myImage");
+        const showButton = document.getElementById("showBtn");
+        const hideButton = document.getElementById("hideBtn");
+
+        // Show Image Function
+        showButton.addEventListener("click", function () {
+            image.style.display = "block";     // Show image
+            showButton.style.display = "none"; // Hide Show button
+            hideButton.style.display = "inline"; // Show Hide button
+        });
+
+        // Hide Image Function
+        hideButton.addEventListener("click", function () {
+            image.style.display = "none";      // Hide image
+            hideButton.style.display = "none"; // Hide Hide button
+            showButton.style.display = "inline"; // Show Show button
+        });
+    </script>
+
+
+    <script src="lab_task3.js"></script>
+</body>
+
+</html>

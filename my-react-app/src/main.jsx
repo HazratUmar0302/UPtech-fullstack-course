@@ -7,7 +7,7 @@ import Service from './components/Service.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-    <Service/>
-
+    {/* <Service/>
+ */}
   </StrictMode>,
 )
